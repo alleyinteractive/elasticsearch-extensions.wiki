@@ -2,6 +2,6 @@ A WordPress plugin to make integrating sites with Elasticsearch easier. Seamless
 
 # Sections
 
-* Configuration Options
+* [Configuration Options](Configuration-Options)
 * Templating
 * Action and Filter Hooks
