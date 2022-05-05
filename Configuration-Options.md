@@ -1,1 +1,100 @@
-TKTK
+# disable_empty_search
+
+`disable_empty_search()`
+
+Disables the ability to search without specifying a search term.
+
+# enable_cap_author_aggregation
+
+`enable_cap_author_aggregation( array $args = [] )`
+
+Enables an aggregation on Co-Authors Plus authors. Goes above and beyond what is included in a normal taxonomy aggregation to map the labels to the Co-Authors Plus author names. Additionally, adds custom sort options for sorting by author last name, first name, or display name in addition to the normal sort options.
+
+**Available Arguments**
+
+| Key | Default | Possible Values | Description |
+|-----|---------|-----------------|-------------|
+| `label` | `'Author'` | (any string) | The human-readable name for this aggregation. |
+| `order` | `'DESC'` | `'ASC'`, `'DESC'` | How to sort by the `orderby` field. |
+| `orderby` | `'count'` | `'count'`, `'display_name'`, `'first_name'`, `'key'`, `'label'`, `'last_name'` | The field to order results by. |
+| `query_var` | `'taxonomy_author'` | (any URL-safe string) | The query var to use in the URL. |
+
+# enable_empty_search
+
+`enable_empty_search()`
+
+Enables the ability to search without specifying a search term.
+
+# enable_post_date_aggregation
+
+`enable_post_date_aggregation( array $args = [] )`
+
+Enables an aggregation based on the post date according to a specified interval which defaults to years. The default behavior is to allow aggregating by publication date within a specific year, e.g., "show me all articles that were published in 2020." The interval can be changed to aggregate data by quarter, month, week, day, etc.
+
+**Available Arguments**
+
+| Key | Default | Possible Values | Description |
+|-----|---------|-----------------|-------------|
+| `interval` | `'year'` | `'year'`, `'quarter'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'` | The unit of time to aggregate results by. |
+| `label` | `'Date'` | (any string) | The human-readable name for this aggregation. |
+| `order` | `'DESC'` | `'ASC'`, `'DESC'` | How to sort by the `orderby` field. |
+| `orderby` | `'count'` | `'count'`, `'key'`, `'label'` | The field to order results by. |
+| `query_var` | `'post_date'` | (any URL-safe string) | The query var to use in the URL. |
+
+# enable_post_type_aggregation
+
+`enable_post_type_aggregation( array $args = [] )`
+
+Enables an aggregation based on post type (e.g., posts, pages, etc).
+
+**Available Arguments**
+
+| Key | Default | Possible Values | Description |
+|-----|---------|-----------------|-------------|
+| `label` | `Content Type` | (any string) | The human-readable name for this aggregation. |
+| `order` | `'DESC'` | `'ASC'`, `'DESC'` | How to sort by the `orderby` field. |
+| `orderby` | `'count'` | `'count'`, `'key'`, `'label'` | The field to order results by. |
+| `query_var` | `'post_date'` | (any URL-safe string) | The query var to use in the URL. |
+
+# enable_relative_date_aggregation
+
+`enable_relative_date_aggregation( array $args = [] )`
+
+Enables an aggregation based on whether a post was published within a certain number of days from the current date. Defaults to providing aggregation buckets for the last 7 days, last 30 days, and last 90 days, but can be customized with any number of day intervals.
+
+**Available Arguments**
+
+| Key | Default | Possible Values | Description |
+|-----|---------|-----------------|-------------|
+| `intervals` | `[7, 30, 90]` | (any array of positive integers) | The number of days prior to the current date to include in each bucket. |
+| `label` | `'Relative Date'` | (any string) | The human-readable name for this aggregation. |
+| `order` | `'DESC'` | `'ASC'`, `'DESC'` | How to sort by the `orderby` field. |
+| `orderby` | `'count'` | `'count'`, `'key'`, `'label'` | The field to order results by. |
+| `query_var` | `'relative_date'` | (any URL-safe string) | The query var to use in the URL. |
+
+# enable_taxonomy_aggregation
+
+`enable_taxonomy_aggregation( string $taxonomy, array $args = [] )`
+
+Enables an aggregation based on terms in the specified taxonomy. Will automatically read the taxonomy label and term names from the WordPress database, so the only required field is the taxonomy slug.
+
+**Available Arguments**
+
+| Key | Default | Possible Values | Description |
+|-----|---------|-----------------|-------------|
+| `label` | `$taxonomy->labels->singular_name` | (any string) | The human-readable name for this aggregation. |
+| `order` | `'DESC'` | `'ASC'`, `'DESC'` | How to sort by the `orderby` field. |
+| `orderby` | `'count'` | `'count'`, `'key'`, `'label'` | The field to order results by. |
+| `query_var` | `'taxonomy_{$taxonomy->name}'` | (any URL-safe string) | The query var to use in the URL. |
+
+# restrict_post_types
+
+`restrict_post_types( array $post_types )`
+
+Restricts the indexable and searchable post types to the list of post type slugs provided.
+
+# restrict_taxonomies
+
+`restrict_taxonomies( array $taxonomies )`
+
+Restricts the indexable and searchable taxonomies to the list of taxonomy slugs provided.
