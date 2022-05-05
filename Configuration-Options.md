@@ -1,8 +1,10 @@
 # disable_empty_search
 
-`disable_empty_search()`
-
 Disables the ability to search without specifying a search term.
+
+**Usage**
+
+`disable_empty_search()`
 
 **Example**
 
@@ -17,9 +19,11 @@ add_action(
 
 # enable_cap_author_aggregation
 
-`enable_cap_author_aggregation( array $args = [] )`
-
 Enables an aggregation on Co-Authors Plus authors. Goes above and beyond what is included in a normal taxonomy aggregation to map the labels to the Co-Authors Plus author names. Additionally, adds custom sort options for sorting by author last name, first name, or display name in addition to the normal sort options.
+
+**Usage**
+
+`enable_cap_author_aggregation( array $args = [] )`
 
 **Available Arguments**
 
@@ -50,9 +54,11 @@ add_action(
 
 # enable_empty_search
 
-`enable_empty_search()`
-
 Enables the ability to search without specifying a search term.
+
+**Usage**
+
+`enable_empty_search()`
 
 **Example**
 
@@ -67,9 +73,11 @@ add_action(
 
 # enable_post_date_aggregation
 
-`enable_post_date_aggregation( array $args = [] )`
-
 Enables an aggregation based on the post date according to a specified interval which defaults to years. The default behavior is to allow aggregating by publication date within a specific year, e.g., "show me all articles that were published in 2020." The interval can be changed to aggregate data by quarter, month, week, day, etc.
+
+**Usage**
+
+`enable_post_date_aggregation( array $args = [] )`
 
 **Available Arguments**
 
@@ -101,9 +109,11 @@ add_action(
 
 # enable_post_type_aggregation
 
-`enable_post_type_aggregation( array $args = [] )`
-
 Enables an aggregation based on post type (e.g., posts, pages, etc).
+
+**Usage**
+
+`enable_post_type_aggregation( array $args = [] )`
 
 **Available Arguments**
 
@@ -134,9 +144,11 @@ add_action(
 
 # enable_relative_date_aggregation
 
-`enable_relative_date_aggregation( array $args = [] )`
-
 Enables an aggregation based on whether a post was published within a certain number of days from the current date. Defaults to providing aggregation buckets for the last 7 days, last 30 days, and last 90 days, but can be customized with any number of day intervals.
+
+**Usage**
+
+`enable_relative_date_aggregation( array $args = [] )`
 
 **Available Arguments**
 
@@ -169,9 +181,11 @@ add_action(
 
 # enable_taxonomy_aggregation
 
-`enable_taxonomy_aggregation( string $taxonomy, array $args = [] )`
-
 Enables an aggregation based on terms in the specified taxonomy. Will automatically read the taxonomy label and term names from the WordPress database, so the only required field is the taxonomy slug.
+
+**Usage**
+
+`enable_taxonomy_aggregation( string $taxonomy, array $args = [] )`
 
 **Available Arguments**
 
@@ -203,9 +217,11 @@ add_action(
 
 # restrict_post_types
 
-`restrict_post_types( array $post_types )`
-
 Restricts the indexable and searchable post types to the list of post type slugs provided.
+
+**Usage**
+
+`restrict_post_types( string[] $post_types )`
 
 **Example**
 
@@ -220,9 +236,11 @@ add_action(
 
 # restrict_taxonomies
 
-`restrict_taxonomies( array $taxonomies )`
-
 Restricts the indexable and searchable taxonomies to the list of taxonomy slugs provided.
+
+**Usage**
+
+`restrict_taxonomies( string[] $taxonomies )`
 
 **Example**
 
