@@ -6,13 +6,13 @@
 
 An action hook that fires after this plugin is initialized and is ready for configuration.
 
-### Parameters
+**Parameters**
 
 `$controller`
 
 *(Elasticsearch_Extensions\Controller)* The instance of the controller class, which is used to configure the plugin.
 
-### Source
+**Source**
 
 [`lib/class-controller.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/class-controller.php)
 
@@ -24,7 +24,7 @@ An action hook that fires after this plugin is initialized and is ready for conf
 
 Filters the Elasticsearch date format string used in the `date_histogram` aggregation.
 
-### Parameters
+**Parameters**
 
 `$format`
 
@@ -42,7 +42,7 @@ Filters the Elasticsearch date format string used in the `date_histogram` aggreg
 
 *(string)* The mapped field to use for the date aggregation.
 
-### Source
+**Source**
 
 [`lib/class-dsl.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/class-dsl.php)
 
@@ -52,13 +52,13 @@ Filters the Elasticsearch date format string used in the `date_histogram` aggreg
 
 Allows the label for a date aggregation to be filtered. For example, can be used to convert "2022-04" to "April 2022".
 
-### Parameters
+**Parameters**
 
 `$label`
 
 *(string)* The label to use.
 
-### Source
+**Source**
 
 [`lib/aggregations/class-post-date.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/aggregations/class-post-date.php)
 
@@ -68,13 +68,13 @@ Allows the label for a date aggregation to be filtered. For example, can be used
 
 Allows the label field for a post type aggregation to be filtered. For example, this filter could be used to use the plural form of the label instead of the singular.
 
-### Parameters
+**Parameters**
 
 `$label`
 
 *(string)* The slug of the label to use. See get_post_type_labels() for a full list of options.
 
-### Source
+**Source**
 
 [`lib/aggregations/class-post-type.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/aggregations/class-post-type.php)
 
@@ -84,7 +84,7 @@ Allows the label field for a post type aggregation to be filtered. For example, 
 
 Allows the `size` property of a terms aggregation to be filtered. By default, Elasticsearch Extensions will return up to 1000 different terms on a terms aggregation, but this value can be increased for completeness or decreased for performance.
 
-### Parameters
+**Parameters**
 
 `$size`
 
@@ -94,7 +94,7 @@ Allows the `size` property of a terms aggregation to be filtered. By default, El
 
 *(string)* The unique aggregation slug.
 
-### Source
+**Source**
 
 [`lib/class-dsl.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/class-dsl.php)
 
@@ -104,7 +104,7 @@ Allows the `size` property of a terms aggregation to be filtered. By default, El
 
 Allows the buckets to be filtered before they are displayed, which can allow for removing certain items, or changing labels, or changing the sort order of buckets.
 
-### Parameters
+**Parameters**
 
 `$buckets`
 
@@ -114,7 +114,7 @@ Allows the buckets to be filtered before they are displayed, which can allow for
 
 *(Elasticsearch_Extensions\Aggregations\Aggregation)* The aggregation that the buckets are associated with.
 
-### Source
+**Source**
 
 [`lib/aggregations/class-aggregation.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/aggregations/class-aggregation.php)
 
@@ -124,7 +124,7 @@ Allows the buckets to be filtered before they are displayed, which can allow for
 
 Filter the Elasticsearch fields to search. The fields should already be mapped (use `$dsl->map_field()`, `$dsl->map_tax_field()`, or `$dsl->map_meta_field()` to map a field).
 
-### Parameters
+**Parameters**
 
 `$fields`
 
@@ -134,7 +134,7 @@ Filter the Elasticsearch fields to search. The fields should already be mapped (
 
 *(Elasticsearch_Extensions\DSL)* The DSL object, which provides `map_field` functionality.
 
-### Source
+**Source**
 
 [`lib/class-dsl.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/class-dsl.php)
 
@@ -144,6 +144,8 @@ Filter the Elasticsearch fields to search. The fields should already be mapped (
 
 Filters the unmapped field name used in a taxonomy aggregation. Defaults to `term_slug`, but can be changed to use the term ID, for example.
 
+**Parameters**
+
 `$field`
 
 *(string)* The field to aggregate.
@@ -152,6 +154,6 @@ Filters the unmapped field name used in a taxonomy aggregation. Defaults to `ter
 
 *(WP_Taxonomy)* The taxonomy for this aggregation.
 
-### Source
+**Source**
 
 [`lib/aggregations/class-taxonomy.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/class-taxonomy.php)
