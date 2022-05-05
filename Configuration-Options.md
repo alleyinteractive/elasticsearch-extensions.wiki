@@ -4,6 +4,17 @@
 
 Disables the ability to search without specifying a search term.
 
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function( $es_config ) {
+		$es_config->disable_empty_search();
+	 }
+);
+```
+
 # enable_cap_author_aggregation
 
 `enable_cap_author_aggregation( array $args = [] )`
@@ -19,11 +30,40 @@ Enables an aggregation on Co-Authors Plus authors. Goes above and beyond what is
 | `orderby` | `'count'` | `'count'`, `'display_name'`, `'first_name'`, `'key'`, `'label'`, `'last_name'` | The field to order results by. |
 | `query_var` | `'taxonomy_author'` | (any URL-safe string) | The query var to use in the URL. |
 
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function( $es_config ) {
+		$es_config->enable_cap_author_aggregation(
+			[
+				'label'     => __( 'Author Name', 'my-cool-theme' ),
+				'order'     => 'ASC',
+				'orderby'   => 'last_name',
+				'query_var' => 'my_cool_query_var',
+			]
+		);
+	 }
+);
+```
+
 # enable_empty_search
 
 `enable_empty_search()`
 
 Enables the ability to search without specifying a search term.
+
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function( $es_config ) {
+		$es_config->enable_empty_search();
+	 }
+);
+```
 
 # enable_post_date_aggregation
 
@@ -41,6 +81,24 @@ Enables an aggregation based on the post date according to a specified interval 
 | `orderby` | `'count'` | `'count'`, `'key'`, `'label'` | The field to order results by. |
 | `query_var` | `'post_date'` | (any URL-safe string) | The query var to use in the URL. |
 
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function( $es_config ) {
+		$es_config->enable_post_date_aggregation(
+			[
+				'label'     => __( 'Publication Month', 'my-cool-theme' ),
+				'order'     => 'ASC',
+				'orderby'   => 'key',
+				'query_var' => 'my_cool_query_var',
+			]
+		);
+	 }
+);
+```
+
 # enable_post_type_aggregation
 
 `enable_post_type_aggregation( array $args = [] )`
@@ -55,6 +113,24 @@ Enables an aggregation based on post type (e.g., posts, pages, etc).
 | `order` | `'DESC'` | `'ASC'`, `'DESC'` | How to sort by the `orderby` field. |
 | `orderby` | `'count'` | `'count'`, `'key'`, `'label'` | The field to order results by. |
 | `query_var` | `'post_date'` | (any URL-safe string) | The query var to use in the URL. |
+
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function( $es_config ) {
+		$es_config->enable_post_type_aggregation(
+			[
+				'label'     => __( 'Post Type', 'my-cool-theme' ),
+				'order'     => 'ASC',
+				'orderby'   => 'label',
+				'query_var' => 'my_cool_query_var',
+			]
+		);
+	 }
+);
+```
 
 # enable_relative_date_aggregation
 
@@ -72,6 +148,25 @@ Enables an aggregation based on whether a post was published within a certain nu
 | `orderby` | `'count'` | `'count'`, `'key'`, `'label'` | The field to order results by. |
 | `query_var` | `'relative_date'` | (any URL-safe string) | The query var to use in the URL. |
 
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function( $es_config ) {
+		$es_config->enable_relative_date_aggregation(
+			[
+				'intervals' => [ 7, 30, 365 ],
+				'label'     => __( 'Published Within', 'my-cool-theme' ),
+				'order'     => 'ASC',
+				'orderby'   => 'key',
+				'query_var' => 'my_cool_query_var',
+			]
+		);
+	 }
+);
+```
+
 # enable_taxonomy_aggregation
 
 `enable_taxonomy_aggregation( string $taxonomy, array $args = [] )`
@@ -87,14 +182,55 @@ Enables an aggregation based on terms in the specified taxonomy. Will automatica
 | `orderby` | `'count'` | `'count'`, `'key'`, `'label'` | The field to order results by. |
 | `query_var` | `'taxonomy_{$taxonomy->name}'` | (any URL-safe string) | The query var to use in the URL. |
 
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function( $es_config ) {
+		$es_config->enable_taxonomy_aggregation(
+			'my-cool-taxonomy',
+			[
+				'label'     => __( 'My Cool Taxonomy', 'my-cool-theme' ),
+				'order'     => 'ASC',
+				'orderby'   => 'label',
+				'query_var' => 'my_cool_query_var',
+			]
+		);
+	 }
+);
+```
+
 # restrict_post_types
 
 `restrict_post_types( array $post_types )`
 
 Restricts the indexable and searchable post types to the list of post type slugs provided.
 
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function( $es_config ) {
+		$es_config->restrict_post_types( [ 'post', 'page', 'my-cool-custom-post-type' ] );
+	 }
+);
+```
+
 # restrict_taxonomies
 
 `restrict_taxonomies( array $taxonomies )`
 
 Restricts the indexable and searchable taxonomies to the list of taxonomy slugs provided.
+
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function( $es_config ) {
+		$es_config->restrict_taxonomies( [ 'category', 'post_tag', 'my-cool-custom-taxonomy' ] );
+	 }
+);
+```
