@@ -6,6 +6,8 @@ In order to get an aggregation, you need to query it based on its label or its q
 
 ## get_aggregation_by_label
 
+Returns an `Elasticsearch_Extensions\Aggregations\Aggregation` object based on the aggregation's human-readable label.
+
 **Usage**
 
 `elasticsearch_extensions()->get_aggregation_by_label( string $label )`
@@ -23,6 +25,8 @@ $post_type_aggregation = elasticsearch_extensions->get_aggregation_by_label( 'Co
 ```
 
 ## get_aggregation_by_query_var
+
+Returns an `Elasticsearch_Extensions\Aggregations\Aggregation` object based on the aggregation's query var.
 
 **Usage**
 
@@ -46,6 +50,8 @@ Once you have the aggregation, you can output the form fields using the `checkbo
 
 ## checkboxes
 
+Outputs HTML for a `<fieldset>` element containing the aggregation's buckets as checkboxes (`<input type="checkbox">`) and labeled with the aggregation's label in the fieldset's `<legend>` field.
+
 **Usage**
 
 `$aggregation->checkboxes()`
@@ -57,6 +63,8 @@ elasticsearch_extensions->get_aggregation_by_query_var( 'post_type' )->checkboxe
 ```
 
 ## select
+
+Outputs HTML for a `<select>` element containing the aggregation's buckets and labeled with the aggregation's label.
 
 **Usage**
 
@@ -74,6 +82,8 @@ If you want to be in full control of the output of an aggregation, including ite
 
 ## get_buckets
 
+Gets an array of `Elasticsearch_Extensions\Aggregations\Bucket` objects that contain the `count`, `key`, `label`, and `selected` properties for each bucket in an aggregation. For example, for a post type aggregation, each bucket is a post type, and the key is the post type name, the label is the post type's human-readable label, the count is the number of documents that match the search criteria and have that post type, and the selected property indicates whether the bucket was requested in the search query (for example, the checkbox was checked).
+
 **Usage**
 
 `$aggregation->get_buckets()`
@@ -82,4 +92,50 @@ If you want to be in full control of the output of an aggregation, including ite
 
 ```php
 $buckets = elasticsearch_extensions->get_aggregation_by_query_var( 'post_type' )->get_buckets();
+```
+
+# Other Aggregation Properties
+
+You can get other aggregation properties using helper methods on the `Aggregation` object, such as the label and the query var.
+
+## get_label
+
+Gets the human-readable label for the aggregation.
+
+**Usage**
+
+`$aggregation->get_label()`
+
+**Example**
+
+```php
+$label = elasticsearch_extensions->get_aggregation_by_query_var( 'post_type' )->get_label();
+```
+
+## get_query_var
+
+Gets the machine-readable query var for the aggregation.
+
+**Usage**
+
+`$aggregation->get_query_var()`
+
+**Example**
+
+```php
+$query_var = elasticsearch_extensions->get_aggregation_by_query_var( 'post_type' )->get_query_var();
+```
+
+## get_query_values
+
+Gets an array of selected items for the given aggregation. For example, the checkboxes that are checked, as represented in the URL query string.
+
+**Usage**
+
+`$aggregation->get_query_values()`
+
+**Example**
+
+```php
+$values = elasticsearch_extensions->get_aggregation_by_query_var( 'post_type' )->get_query_values();
 ```
