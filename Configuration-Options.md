@@ -52,6 +52,37 @@ add_action(
 );
 ```
 
+# enable_custom_date_range_aggregation
+
+Enables an aggregation based on a custom date range. This doesn't function like a normal aggregation in that it doesn't add the aggregation to the request and store the results in buckets, but it does use the `fs` query var and filter the results like a selection on an aggregation value would. Users are currently responsible for building their own interface for populating the from and to dates in the form and sending the data as an ISO-8601 string. The expected data structure is an array containing the from date and the to date as separate ISO-8601 strings. For example, in a URL: `?fs[custom_date_range][]=2020-02-01T00:00:00Z&fs[custom_date_range][]=2020-02-28T23:59:59Z`.
+
+**Usage**
+
+`enable_custom_date_range_aggregation( array $args = [] )`
+
+**Available Arguments**
+
+| Key | Default | Possible Values | Description |
+|-----|---------|-----------------|-------------|
+| `label` | `'Custom Date Range'` | (any string) | The human-readable name for this aggregation. |
+| `query_var` | `'custom_date_range'` | (any URL-safe string) | The query var to use in the URL. |
+
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function( $es_config ) {
+		$es_config->enable_custom_date_range_aggregation(
+			[
+				'label'     => __( 'Date Range', 'my-cool-theme' ),
+				'query_var' => 'my_cool_query_var',
+			]
+		);
+	 }
+);
+```
+
 # enable_empty_search
 
 Enables the ability to search without specifying a search term.
