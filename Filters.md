@@ -1,3 +1,47 @@
+# elasticsearch_extensions_aggregation_buckets
+
+Allows the buckets for an aggregation to be filtered before they are displayed, which can allow for removing certain items, or changing labels, or changing the sort order of buckets.
+
+**Usage**
+
+`apply_filters( 'elasticsearch_extensions_aggregation_buckets', Bucket[] $buckets, Aggregation $aggregation )`
+
+**Parameters**
+
+`$buckets`
+
+*(Elasticsearch_Extensions\Aggregations\Bucket[])* The array of buckets to filter.
+
+`$aggregation`
+
+*(Elasticsearch_Extensions\Aggregations\Aggregation)* The aggregation that the buckets are associated with.
+
+**Example**
+
+```php
+add_filter(
+	'elasticsearch_extensions_aggregation_buckets',
+	function( $buckets, $aggregation ) {
+		if ( 'taxonomy_author' === $aggregation->get_query_var() ) {
+			return array_values(
+				array_filter(
+					$buckets,
+					function( $bucket ) {
+						return 'cap-alley' !== $bucket->key;
+					}
+				)
+			);
+		}
+	},
+	10,
+	2
+);
+```
+
+**Source**
+
+[`lib/aggregations/class-aggregation.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/aggregations/class-aggregation.php)
+
 # elasticsearch_extensions_aggregation_date_format
 
 Filters the Elasticsearch date format string used in the `date_histogram` aggregation.
@@ -99,6 +143,51 @@ add_filter(
 
 [`lib/aggregations/class-post-type.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/aggregations/class-post-type.php)
 
+# elasticsearch_extensions_aggregation_query_values
+
+Allows the selected query values for an aggregation to be filtered before they are used, which can allow for modifying the format of a value (for example, changing a date from `YYYY-MM-DD` to ISO-8601 to be compatible with the custom date range aggregation).
+
+**Usage**
+
+`apply_filters( 'elasticsearch_extensions_aggregation_query_values', string[] $query_values, Aggregation $aggregation )`
+
+**Parameters**
+
+`$query_values`
+
+*(string[])* The array of selected query values to filter.
+
+`$aggregation`
+
+*(Elasticsearch_Extensions\Aggregations\Aggregation)* The aggregation that the query values are associated with.
+
+**Example**
+
+```php
+add_filter(
+	'elasticsearch_extensions_aggregation_query_values',
+	function( $query_values, $aggregation ) {
+		// Remove 'custom' from the relative date aggregation.
+		if ( 'relative_date' === $query_var ) {
+			return array_values(
+				array_filter(
+					$query_values,
+					function ( $query_value ) {
+						return 'custom' !== $query_value;
+					}
+				)
+			);
+		}
+	},
+	10,
+	2
+);
+```
+
+**Source**
+
+[`lib/aggregations/class-aggregation.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/aggregations/class-aggregation.php)
+
 # elasticsearch_extensions_aggregation_taxonomy_field
 
 Filters the unmapped field name used in a taxonomy aggregation. Defaults to `term_slug`, but can be changed to use the term ID, for example.
@@ -168,50 +257,6 @@ add_filter(
 **Source**
 
 [`lib/class-dsl.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/class-dsl.php)
-
-# elasticsearch_extensions_buckets
-
-Allows the buckets to be filtered before they are displayed, which can allow for removing certain items, or changing labels, or changing the sort order of buckets.
-
-**Usage**
-
-`apply_filters( 'elasticsearch_extensions_buckets', Bucket[] $buckets, Aggregation $aggregation )`
-
-**Parameters**
-
-`$buckets`
-
-*(Elasticsearch_Extensions\Aggregations\Bucket[])* The array of buckets to filter.
-
-`$aggregation`
-
-*(Elasticsearch_Extensions\Aggregations\Aggregation)* The aggregation that the buckets are associated with.
-
-**Example**
-
-```php
-add_filter(
-	'elasticsearch_extensions_buckets',
-	function( $buckets, $aggregation ) {
-		if ( 'taxonomy_author' === $aggregation->get_query_var() ) {
-			return array_values(
-				array_filter(
-					$buckets,
-					function( $bucket ) {
-						return 'cap-alley' !== $bucket->key;
-					}
-				)
-			);
-		}
-	},
-	10,
-	2
-);
-```
-
-**Source**
-
-[`lib/aggregations/class-aggregation.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/aggregations/class-aggregation.php)
 
 # elasticsearch_extensions_searchable_fields
 
