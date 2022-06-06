@@ -29,11 +29,11 @@ Enables an aggregation on Co-Authors Plus authors. Goes above and beyond what is
 
 | Key | Default | Possible Values | Description |
 |-----|---------|-----------------|-------------|
-| `compare` | `'AND'` | `'AND'`, `'OR'` | Whether to include results that have all selected authors (AND) or any (OR). |
 | `label` | `'Author'` | (any string) | The human-readable name for this aggregation. |
 | `order` | `'DESC'` | `'ASC'`, `'DESC'` | How to sort by the `orderby` field. |
 | `orderby` | `'count'` | `'count'`, `'display_name'`, `'first_name'`, `'key'`, `'label'`, `'last_name'` | The field to order results by. |
 | `query_var` | `'taxonomy_author'` | (any URL-safe string) | The query var to use in the URL. |
+| `relation` | `'AND'` | `'AND'`, `'OR'` | The logical relationship between each selected author when there is more than one. |
 
 **Example**
 
@@ -223,11 +223,11 @@ Enables an aggregation based on terms in the specified taxonomy. Will automatica
 
 | Key | Default | Possible Values | Description |
 |-----|---------|-----------------|-------------|
-| `compare` | `'AND'` | `'AND'`, `'OR'` | Whether to include results that have all selected terms (AND) or any (OR). |
 | `label` | `$taxonomy->labels->singular_name` | (any string) | The human-readable name for this aggregation. |
 | `order` | `'DESC'` | `'ASC'`, `'DESC'` | How to sort by the `orderby` field. |
 | `orderby` | `'count'` | `'count'`, `'key'`, `'label'` | The field to order results by. |
 | `query_var` | `'taxonomy_{$taxonomy->name}'` | (any URL-safe string) | The query var to use in the URL. |
+| `relation` | `'AND'` | `'AND'`, `'OR'` | The logical relationship between each selected term when there is more than one. |
 
 **Example**
 
