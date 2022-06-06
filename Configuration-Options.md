@@ -47,6 +47,7 @@ add_action(
 				'order'     => 'ASC',
 				'orderby'   => 'last_name',
 				'query_var' => 'my_cool_query_var',
+				'relation'  => 'OR',
 			]
 		);
 	 }
@@ -242,6 +243,7 @@ add_action(
 				'order'     => 'ASC',
 				'orderby'   => 'label',
 				'query_var' => 'my_cool_query_var',
+				'relation'  => 'OR',
 			]
 		);
 	 }
