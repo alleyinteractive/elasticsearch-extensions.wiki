@@ -179,6 +179,8 @@ add_filter(
 					}
 				)
 			);
+		} else {
+			return $query_values;
 		}
 	},
 	10,
