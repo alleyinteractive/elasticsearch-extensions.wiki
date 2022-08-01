@@ -31,6 +31,8 @@ add_filter(
 					}
 				)
 			);
+		} else {
+			return $buckets;
 		}
 	},
 	10,
