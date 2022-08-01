@@ -21,7 +21,7 @@ Returns an `Elasticsearch_Extensions\Aggregations\Aggregation` object based on t
 **Example**
 
 ```php
-$post_type_aggregation = elasticsearch_extensions->get_aggregation_by_label( 'Content Type' );
+$post_type_aggregation = elasticsearch_extensions()->get_aggregation_by_label( 'Content Type' );
 ```
 
 ## get_aggregation_by_query_var
@@ -41,7 +41,7 @@ Returns an `Elasticsearch_Extensions\Aggregations\Aggregation` object based on t
 **Example**
 
 ```php
-$post_type_aggregation = elasticsearch_extensions->get_aggregation_by_query_var( 'post_type' );
+$post_type_aggregation = elasticsearch_extensions()->get_aggregation_by_query_var( 'post_type' );
 ```
 
 # Outputting Aggregation Form Fields
@@ -59,7 +59,7 @@ Outputs HTML for a `<fieldset>` element containing the aggregation's buckets as 
 **Example**
 
 ```php
-elasticsearch_extensions->get_aggregation_by_query_var( 'post_type' )->checkboxes();
+elasticsearch_extensions()->get_aggregation_by_query_var( 'post_type' )->checkboxes();
 ```
 
 ## select
@@ -73,7 +73,7 @@ Outputs HTML for a `<select>` element containing the aggregation's buckets and l
 **Example**
 
 ```php
-elasticsearch_extensions->get_aggregation_by_query_var( 'post_type' )->select();
+elasticsearch_extensions()->get_aggregation_by_query_var( 'post_type' )->select();
 ```
 
 # Iterating Over Buckets
@@ -91,7 +91,7 @@ Gets an array of `Elasticsearch_Extensions\Aggregations\Bucket` objects that con
 **Example**
 
 ```php
-$buckets = elasticsearch_extensions->get_aggregation_by_query_var( 'post_type' )->get_buckets();
+$buckets = elasticsearch_extensions()->get_aggregation_by_query_var( 'post_type' )->get_buckets();
 ```
 
 # Other Aggregation Properties
@@ -109,7 +109,7 @@ Gets the human-readable label for the aggregation.
 **Example**
 
 ```php
-$label = elasticsearch_extensions->get_aggregation_by_query_var( 'post_type' )->get_label();
+$label = elasticsearch_extensions()->get_aggregation_by_query_var( 'post_type' )->get_label();
 ```
 
 ## get_query_var
@@ -123,7 +123,7 @@ Gets the machine-readable query var for the aggregation.
 **Example**
 
 ```php
-$query_var = elasticsearch_extensions->get_aggregation_by_query_var( 'post_type' )->get_query_var();
+$query_var = elasticsearch_extensions()->get_aggregation_by_query_var( 'post_type' )->get_query_var();
 ```
 
 ## get_query_values
@@ -137,5 +137,5 @@ Gets an array of selected items for the given aggregation. For example, the chec
 **Example**
 
 ```php
-$values = elasticsearch_extensions->get_aggregation_by_query_var( 'post_type' )->get_query_values();
+$values = elasticsearch_extensions()->get_aggregation_by_query_var( 'post_type' )->get_query_values();
 ```
