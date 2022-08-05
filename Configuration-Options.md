@@ -155,7 +155,7 @@ Enables an aggregation based on post type (e.g., posts, pages, etc).
 | `label` | `Content Type` | (any string) | The human-readable name for this aggregation. |
 | `order` | `'DESC'` | `'ASC'`, `'DESC'` | How to sort by the `orderby` field. |
 | `orderby` | `'count'` | `'count'`, `'key'`, `'label'` | The field to order results by. |
-| `query_var` | `'post_date'` | (any URL-safe string) | The query var to use in the URL. |
+| `query_var` | `'post_type'` | (any URL-safe string) | The query var to use in the URL. |
 
 **Example**
 
