@@ -252,7 +252,7 @@ add_action(
 
 # restrict_post_types
 
-Restricts the indexable and searchable post types to the list of post type slugs provided.
+Restricts the indexable post types to the list of post type slugs provided.
 
 **Usage**
 
@@ -271,7 +271,7 @@ add_action(
 
 # restrict_taxonomies
 
-Restricts the indexable and searchable taxonomies to the list of taxonomy slugs provided.
+Restricts the indexable taxonomies to the list of taxonomy slugs provided.
 
 **Usage**
 
