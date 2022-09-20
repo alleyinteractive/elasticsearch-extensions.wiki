@@ -264,7 +264,7 @@ add_filter(
 
 # elasticsearch_extensions_searchable_fields
 
-Filter the Elasticsearch fields to search. The fields should already be mapped (use `$dsl->map_field()`, `$dsl->map_tax_field()`, or `$dsl->map_meta_field()` to map a field).
+Filter the Elasticsearch fields to search in custom DSL written by the DSL class. The fields should already be mapped (use `$dsl->map_field()`, `$dsl->map_tax_field()`, or `$dsl->map_meta_field()` to map a field).
 
 **Usage**
 
