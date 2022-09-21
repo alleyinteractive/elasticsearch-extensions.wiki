@@ -44,6 +44,8 @@ add_filter(
 
 [`lib/aggregations/class-aggregation.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/aggregations/class-aggregation.php)
 
+
+
 # elasticsearch_extensions_aggregation_date_format
 
 Filters the Elasticsearch date format string used in the `date_histogram` aggregation.
@@ -87,6 +89,8 @@ add_filter(
 
 [`lib/class-dsl.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/class-dsl.php)
 
+
+
 # elasticsearch_extensions_aggregation_date_label
 
 Allows the label for a date aggregation to be filtered. For example, can be used to convert "2022-04" to "April 2022".
@@ -116,6 +120,8 @@ add_filter(
 
 [`lib/aggregations/class-post-date.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/aggregations/class-post-date.php)
 
+
+
 # elasticsearch_extensions_aggregation_post_type_label
 
 Allows the label field for a post type aggregation to be filtered. For example, this filter could be used to use the plural form of the label instead of the singular.
@@ -144,6 +150,8 @@ add_filter(
 **Source**
 
 [`lib/aggregations/class-post-type.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/aggregations/class-post-type.php)
+
+
 
 # elasticsearch_extensions_aggregation_query_values
 
@@ -192,6 +200,8 @@ add_filter(
 
 [`lib/aggregations/class-aggregation.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/aggregations/class-aggregation.php)
 
+
+
 # elasticsearch_extensions_aggregation_taxonomy_field
 
 Filters the unmapped field name used in a taxonomy aggregation. Defaults to `term_slug`, but can be changed to use the term ID, for example.
@@ -226,6 +236,8 @@ add_filter(
 **Source**
 
 [`lib/aggregations/class-taxonomy.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/class-taxonomy.php)
+
+
 
 # elasticsearch_extensions_aggregation_term_size
 
@@ -262,6 +274,8 @@ add_filter(
 
 [`lib/class-dsl.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/class-dsl.php)
 
+
+
 # elasticsearch_extensions_searchable_fields
 
 Filter the Elasticsearch fields to search in custom DSL written by the DSL class. The fields should already be mapped (use `$dsl->map_field()`, `$dsl->map_tax_field()`, or `$dsl->map_meta_field()` to map a field).
@@ -297,3 +311,37 @@ add_filter(
 **Source**
 
 [`lib/class-dsl.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/class-dsl.php)
+
+
+
+# elasticsearch_extensions_searchable_post_types
+
+Filters the list of searchable post types. Defaults to the list of searchable post type slugs from the adapter.
+
+**Usage**
+
+`apply_filters( 'elasticsearch_extensions_searchable_post_types', string[] $post_types )`
+
+**Parameters**
+
+`$post_types`
+
+*(string[])* An array of post type slugs to include in search.
+
+**Example**
+
+```php
+add_filter(
+	'elasticsearch_extensions_searchable_post_types',
+	function( $post_types ) {
+		$post_types[] = 'my-private-but-indexed-post-type';
+		return $post_types;
+	},
+	10,
+	1
+);
+```
+
+**Source**
+
+[`lib/adapters/class-adapter.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/adapters/class-adapter.php)
