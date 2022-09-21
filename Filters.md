@@ -336,9 +336,7 @@ add_filter(
 	function( $post_types ) {
 		$post_types[] = 'my-private-but-indexed-post-type';
 		return $post_types;
-	},
-	10,
-	1
+	}
 );
 ```
 
