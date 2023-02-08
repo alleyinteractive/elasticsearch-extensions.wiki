@@ -212,6 +212,43 @@ add_action(
 );
 ```
 
+# enable_search_suggestions
+
+Adds a `search_as_you_type` field to the post mapping. By default, the field is populated with the post title on posts in all indexed post types and can be filtered with the [`elasticsearch_extensions_post_search_suggestions_text` filter](https://github.com/alleyinteractive/elasticsearch-extensions/wiki/Filters#elasticsearch_extensions_post_search_suggestions_text). Also by default, a REST API search handler will be registered that suggests posts for the given search term.
+
+**Usage**
+
+`enable_search_suggestions( array $args = [] )`
+
+**Available Arguments**
+
+| Key | Default | Possible Values | Description |
+|-----|---------|-----------------|-------------|
+| `post_types` | `[]` | (any post type name) | Limit suggestions to this subset of indexed post types. |
+| `show_in_rest` | `true` | `true`, `false` | Whether to register REST API search handlers for querying suggestions. |
+
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function ( $es_config ) {
+		$es_config->enable_search_suggestions(
+			[
+				'post_types' => [ 'post', 'page' ],
+			],
+		);
+	 }
+);
+```
+
+```bash
+curl -G -d 'type=post-suggestion' -d 'search=hello' https://www.example.com/wp-json/wp/v2/search
+curl -G -d 'type=post-suggestion' -d 'search=hello' -d 'subtype[]=page' https://www.example.com/wp-json/wp/v2/search
+curl -G -d 'type=post-suggestion' -d 'search=hello' -d 'include=1,2,3' https://www.example.com/wp-json/wp/v2/search
+curl -G -d 'type=post-suggestion' -d 'search=hello' -d 'exclude=1,2,3' https://www.example.com/wp-json/wp/v2/search
+```
+
 # enable_taxonomy_aggregation
 
 Enables an aggregation based on terms in the specified taxonomy. Will automatically read the taxonomy label and term names from the WordPress database, so the only required field is the taxonomy slug.
@@ -286,41 +323,4 @@ add_action(
 		$es_config->restrict_taxonomies( [ 'category', 'post_tag', 'my-cool-custom-taxonomy' ] );
 	 }
 );
-```
-
-# enable_search_suggestions
-
-Adds a `search_as_you_type` field to the post mapping. By default, the field is populated with the post title on posts in all indexed post types and can be filtered with the [`elasticsearch_extensions_post_search_suggestions_text` filter](https://github.com/alleyinteractive/elasticsearch-extensions/wiki/Filters#elasticsearch_extensions_post_search_suggestions_text). Also by default, a REST API search handler will be registered that suggests posts for the given search term.
-
-**Usage**
-
-`enable_search_suggestions( array $args = [] )`
-
-**Available Arguments**
-
-| Key | Default | Possible Values | Description |
-|-----|---------|-----------------|-------------|
-| `post_types` | `[]` | (any post type name) | Limit suggestions to this subset of indexed post types. |
-| `show_in_rest` | `true` | `true`, `false` | Whether to register REST API search handlers for querying suggestions. |
-
-**Example**
-
-```php
-add_action(
-	'elasticsearch_extensions_config',
-	 function ( $es_config ) {
-		$es_config->enable_search_suggestions(
-			[
-				'post_types' => [ 'post', 'page' ],
-			],
-		);
-	 }
-);
-```
-
-```bash
-curl -G -d 'type=post-suggestion' -d 'search=hello' https://www.example.com/wp-json/wp/v2/search
-curl -G -d 'type=post-suggestion' -d 'search=hello' -d 'subtype[]=page' https://www.example.com/wp-json/wp/v2/search
-curl -G -d 'type=post-suggestion' -d 'search=hello' -d 'include=1,2,3' https://www.example.com/wp-json/wp/v2/search
-curl -G -d 'type=post-suggestion' -d 'search=hello' -d 'exclude=1,2,3' https://www.example.com/wp-json/wp/v2/search
 ```
