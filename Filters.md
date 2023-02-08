@@ -120,7 +120,46 @@ add_filter(
 
 [`lib/aggregations/class-post-date.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/aggregations/class-post-date.php)
 
+# elasticsearch_extensions_post_search_suggestions_text
 
+Filters the text to be indexed in the search suggestions field for a post.
+
+**Usage**
+
+`apply_filters( 'elasticsearch_extensions_post_search_suggestions_text', string $text, int $post_id );`
+
+**Parameters**
+
+`$text`
+
+*(string)* Text to index. Default post title.
+
+`$post_id`
+
+*(int)* Post ID.
+
+**Example**
+
+```php
+add_filter(
+	'elasticsearch_extensions_post_search_suggestions_text',
+	function ( $text, $post_id ) {
+		$seo_title = get_post_meta( $post_id, '_seo_title', true );
+
+		if ( $seo_title ) {
+			$text = $seo_title;
+		}
+
+		return $text;
+	},
+	10,
+	2
+);
+```
+
+**Source**
+
+[`lib/adapters/class-vip-enterprise-search.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/adapters/class-vip-enterprise-search.php)
 
 # elasticsearch_extensions_aggregation_post_type_label
 
