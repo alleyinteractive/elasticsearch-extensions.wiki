@@ -287,6 +287,25 @@ add_action(
 );
 ```
 
+# restrict_post_meta
+
+Restricts the indexable post meta to the list of post meta field names provided.
+
+**Usage**
+
+`restrict_post_meta( string[] $post_meta )`
+
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function( $es_config ) {
+		$es_config->restrict_post_meta( [ 'search_keywords' ] );
+	 }
+);
+```
+
 # restrict_post_types
 
 Restricts the indexable post types to the list of post type slugs provided.
