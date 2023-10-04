@@ -2,6 +2,7 @@ A WordPress plugin to make integrating sites with Elasticsearch easier. Seamless
 
 # Supported Adapters
 
+* [SearchPress](https://github.com/alleyinteractive/searchpress)
 * [VIP Enterprise Search](https://docs.wpvip.com/how-tos/vip-search/)
 
 # Usage
