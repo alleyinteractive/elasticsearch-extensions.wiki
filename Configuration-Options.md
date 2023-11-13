@@ -325,6 +325,25 @@ add_action(
 );
 ```
 
+# restrict_post_statuses
+
+Restricts the indexable post statuses.
+
+**Usage**
+
+`restrict_post_statuses( string[] $post_statuses )`
+
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function( $es_config ) {
+		$es_config->restrict_post_statuses( [ 'publish', 'my-cool-custom-post-status' ] );
+	 }
+);
+```
+
 # restrict_taxonomies
 
 Restricts the indexable taxonomies to the list of taxonomy slugs provided.
