@@ -329,6 +329,8 @@ add_action(
 
 Restricts the indexable post statuses.
 
+Some adapters, like VIP Search and ElasticPress, index only the `publish` post status.
+
 **Usage**
 
 `restrict_post_statuses( string[] $post_statuses )`
