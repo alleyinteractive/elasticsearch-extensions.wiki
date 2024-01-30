@@ -313,17 +313,18 @@ add_filter(
 
 [`lib/class-dsl.php`](/alleyinteractive/elasticsearch-extensions/blob/main/lib/class-dsl.php)
 
+
 # elasticsearch_extensions_phrase_match_multimatch_fields
 
 Filter the field value factor for fields in the Phrase Matching `multi_match` query. 
 
 **Usage**
 
-`apply_filters( 'elasticsearch_extensions_phrase_match_multimatch_fields', string[] $fields )`
+`apply_filters( 'elasticsearch_extensions_phrase_match_multimatch_fields', string[] $default_multi_match_fields )`
 
 **Parameters**
 
-`$fields`
+`$default_multi_match_fields`
 
 *(string[])* A list of string fields to search against. Defaults to the post title at 3x priority, the post excerpt at 2x, the post content, the post author's display name and terms that match the author's name.
 
@@ -332,16 +333,16 @@ Filter the field value factor for fields in the Phrase Matching `multi_match` qu
 ```php
 add_filter(
 	'elasticsearch_extensions_phrase_match_multimatch_fields',
-	function( $fields ) {
-		$fields = [
+	function( $default_multi_match_fields ) {
+		$default_multi_match_fields = [
 			'post_title^5',
-			'my.cool.custom-field^4'
+			'my.cool.custom-field^4',
 			'post_excerpt^2',
 			'post_content^2',
 			'post_author.display_name',
 			'terms.author.name',
 		];
-		return $fields;
+		return $default_multi_match_fields;
 	},
 	10,
 	2
