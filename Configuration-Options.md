@@ -124,6 +124,30 @@ add_action(
 );
 ```
 
+# enable_phrase_matching
+
+Enables phrase matching for search queries. Allows users to wrap parts of the query in `"` double quotes to signify to Elasticsearch that the wrapped part of the query should be matched exactly in any corresponding documents. This feature uses a `multi_match` query with `type` set to `phrase`. The phrase matched query is only activated if the delineator is set. When the phrase match query is active, any parts of the query that are not wrapped within double quotes will be scored relatively. For example given a query for `the "quick brown" fox`, the word `fox` will still be scored as part of the main query, but will not factor in what posts are returned. In other words, only posts with `quick brown` will be shown, but any other content in the query will be sed in determining the relative scores of each of the hits.
+
+For more information on phrase matching, please see:
+* https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-multi-match-query.html 
+* https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-match-query-phrase.html
+
+**Usage**
+
+`enable_phrase_matching()`
+
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function ( $es_config ) {
+		$es_config->enable_phrase_matching();
+	 }
+);
+```
+
+
 # enable_post_date_aggregation
 
 Enables an aggregation based on the post date according to a specified interval which defaults to years. The default behavior is to allow aggregating by publication date within a specific year, e.g., "show me all articles that were published in 2020." The interval can be changed to aggregate data by quarter, month, week, day, etc.
