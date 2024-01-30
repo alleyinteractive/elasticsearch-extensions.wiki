@@ -17,6 +17,26 @@ add_action(
 );
 ```
 
+# disable_phrase_matching
+
+Disables the phrase matching feature (phrase matching is disabled by default).
+
+**Usage**
+
+`disable_phrase_matching()`
+
+**Example**
+
+```php
+add_action(
+	'elasticsearch_extensions_config',
+	 function( $es_config ) {
+		$es_config->disable_phrase_matching();
+	 }
+);
+```
+
+
 # enable_cap_author_aggregation
 
 Enables an aggregation on Co-Authors Plus authors. Goes above and beyond what is included in a normal taxonomy aggregation to map the labels to the Co-Authors Plus author names. Additionally, adds custom sort options for sorting by author last name, first name, or display name in addition to the normal sort options.
